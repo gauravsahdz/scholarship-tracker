@@ -61,6 +61,55 @@ test('accepts valid minimal document', () => {
   assert.equal(r.errors.length, 0);
 });
 
+test('rejects empty enum strings when key present', () => {
+  const base = {
+    meta: {
+      lastUpdated: '2026-12-10T00:00:00+05:30',
+      researchedNote: 'x',
+      profileSummary: 'y'
+    },
+    scholarships: [{
+      id: 'x', name: 'n', countryCode: 'India', location: 'l',
+      deadline: '2027-05-01', deadlineNote: '', deadlineStatus: 'expected',
+      intake: 'i', tuition: 't', hostelFood: 'h', allowance: 'a',
+      fit: 'good', eligibility: 'e', notes: 'n', language: 'english',
+      hostelLikely: true, officialUrl: 'https://example.com', applyUrl: 'https://example.com/apply', examDate: ''
+    }]
+  };
+  for (const field of ['fit', 'deadlineStatus', 'language']) {
+    const doc = structuredClone(base);
+    doc.scholarships[0][field] = '';
+    const r = validateScholarships(doc);
+    assert.equal(r.ok, false, `${field} empty string should fail`);
+    assert.ok(r.errors.some(e => e.includes(field)), r.errors.join('; '));
+  }
+});
+
+test('requires YYYY-MM-DD deadline when status is confirmed or expected', () => {
+  const base = {
+    meta: {
+      lastUpdated: '2026-12-10T00:00:00+05:30',
+      researchedNote: 'x',
+      profileSummary: 'y'
+    },
+    scholarships: [{
+      id: 'x', name: 'n', countryCode: 'India', location: 'l',
+      deadline: '', deadlineNote: 'TBC', deadlineStatus: 'expected',
+      intake: 'i', tuition: 't', hostelFood: 'h', allowance: 'a',
+      fit: 'good', eligibility: 'e', notes: 'n', language: 'english',
+      hostelLikely: true, officialUrl: 'https://example.com', applyUrl: 'https://example.com/apply', examDate: ''
+    }]
+  };
+  let r = validateScholarships(base);
+  assert.equal(r.ok, false);
+  assert.ok(r.errors.some(e => e.includes('deadline required')));
+  const confirmed = structuredClone(base);
+  confirmed.scholarships[0].deadlineStatus = 'confirmed';
+  r = validateScholarships(confirmed);
+  assert.equal(r.ok, false);
+  assert.ok(r.errors.some(e => e.includes('deadline required')));
+});
+
 test('includes required scheme ids from spec', async () => {
   const { readFileSync } = await import('node:fs');
   const data = JSON.parse(readFileSync(new URL('../scholarships.json', import.meta.url), 'utf8'));

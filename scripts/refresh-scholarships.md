@@ -34,10 +34,15 @@ Before commit:
 
 ```bash
 npm run validate
+npm run sync-embedded
 npm test
 ```
 
-Both must pass.
+All must pass. `sync-embedded` copies `scholarships.json` into `index.html` so `file://` opens stay current.
+
+## Pull request
+
+If this refresh sets any scheme to `deadlineStatus: "confirmed"`, the PR description must list **for each** such change: scheme `id`, the new `deadline` date, and the exact official URL it was read from.
 
 ## Commit message
 

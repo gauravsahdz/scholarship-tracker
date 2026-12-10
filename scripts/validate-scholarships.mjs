@@ -1,6 +1,5 @@
 // scripts/validate-scholarships.mjs
 import { readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
 
 const FITS = new Set(['good', 'verify', 'exp', 'ineligible']);
 const DSTAT = new Set(['confirmed', 'expected', 'closed']);
@@ -33,11 +32,14 @@ export function validateScholarships(data) {
         if (ids.has(s.id)) errors.push(`duplicate id ${s.id}`);
         ids.add(s.id);
       }
-      if (s.fit && !FITS.has(s.fit)) errors.push(`${p}.fit invalid`);
-      if (s.deadlineStatus && !DSTAT.has(s.deadlineStatus)) errors.push(`${p}.deadlineStatus invalid`);
-      if (s.language && !LANG.has(s.language)) errors.push(`${p}.language invalid`);
+      if ('fit' in s && !FITS.has(s.fit)) errors.push(`${p}.fit invalid`);
+      if ('deadlineStatus' in s && !DSTAT.has(s.deadlineStatus)) errors.push(`${p}.deadlineStatus invalid`);
+      if ('language' in s && !LANG.has(s.language)) errors.push(`${p}.language invalid`);
       if ('hostelLikely' in s && typeof s.hostelLikely !== 'boolean') errors.push(`${p}.hostelLikely must be boolean`);
-      if (s.deadline !== '' && s.deadline != null && !/^\d{4}-\d{2}-\d{2}$/.test(s.deadline)) {
+      const dateOk = /^\d{4}-\d{2}-\d{2}$/.test(s.deadline);
+      if (s.deadlineStatus === 'confirmed' || s.deadlineStatus === 'expected') {
+        if (!dateOk) errors.push(`${p}.deadline required (YYYY-MM-DD) when deadlineStatus is ${s.deadlineStatus}`);
+      } else if (s.deadline !== '' && s.deadline != null && !dateOk) {
         errors.push(`${p}.deadline must be YYYY-MM-DD or empty`);
       }
       for (const u of ['officialUrl','applyUrl']) {

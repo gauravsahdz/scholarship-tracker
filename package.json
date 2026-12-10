@@ -3,7 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test tests/validate-scholarships.test.mjs",
-    "validate": "node scripts/validate-scholarships.mjs"
+    "test": "node --test tests/*.test.mjs",
+    "validate": "node scripts/validate-scholarships.mjs",
+    "sync-embedded": "node scripts/sync-embedded.mjs"
   }
 }
