@@ -60,3 +60,14 @@ test('accepts valid minimal document', () => {
   assert.equal(r.ok, true, r.errors.join('; '));
   assert.equal(r.errors.length, 0);
 });
+
+test('includes required scheme ids from spec', async () => {
+  const { readFileSync } = await import('node:fs');
+  const data = JSON.parse(readFileSync(new URL('../scholarships.json', import.meta.url), 'utf8'));
+  const r = validateScholarships(data);
+  assert.equal(r.ok, true, r.errors.join('; '));
+  const ids = new Set(data.scholarships.map(s => s.id));
+  for (const id of ['ph','em','sh','csc','tb','gks','icc','naf','wur','mx','da','cv','aa','fb','dsu','od','si']) {
+    assert.ok(ids.has(id), `missing id ${id}`);
+  }
+});
