@@ -1,0 +1,62 @@
+// tests/validate-scholarships.test.mjs
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { validateScholarships } from '../scripts/validate-scholarships.mjs';
+
+test('rejects missing meta.lastUpdated', () => {
+  const r = validateScholarships({ meta: {}, scholarships: [] });
+  assert.equal(r.ok, false);
+  assert.ok(r.errors.some(e => e.includes('lastUpdated')));
+});
+
+test('rejects scholarship missing applyUrl key', () => {
+  const r = validateScholarships({
+    meta: {
+      lastUpdated: '2026-12-10T00:00:00+05:30',
+      researchedNote: 'x',
+      profileSummary: 'y'
+    },
+    scholarships: [{
+      id: 'x', name: 'n', countryCode: 'India', location: 'l',
+      deadline: '2027-05-01', deadlineNote: '', deadlineStatus: 'expected',
+      intake: 'i', tuition: 't', hostelFood: 'h', allowance: 'a',
+      fit: 'good', eligibility: 'e', notes: 'n', language: 'english',
+      hostelLikely: true, officialUrl: 'https://example.com', examDate: ''
+    }]
+  });
+  assert.equal(r.ok, false);
+  assert.ok(r.errors.some(e => e.includes('applyUrl')));
+});
+
+test('accepts valid minimal document', () => {
+  const r = validateScholarships({
+    meta: {
+      lastUpdated: '2026-12-10T00:00:00+05:30',
+      researchedNote: 'Confirm on official links.',
+      profileSummary: 'Nepali · DOB 28 Oct 2003 · CGPA 8.30'
+    },
+    scholarships: [{
+      id: 'naf',
+      name: 'Nepal Aid Fund M.Sc. (Agriculture)',
+      countryCode: 'India',
+      location: 'India (via Embassy of India, Kathmandu)',
+      deadline: '2027-05-29',
+      deadlineNote: 'Expected Apr/May opening; last cycle closed 29 May 2026',
+      deadlineStatus: 'expected',
+      intake: 'Academic year 2027-28',
+      tuition: 'Scheme-funded M.Sc. Agri seats',
+      hostelFood: 'Confirm in notice; campus hostel often available',
+      allowance: 'Per Embassy / scheme notice',
+      fit: 'good',
+      eligibility: 'Nepali; age ≤25 on 1 Jul of year; ≥60% B.Sc. Ag; ≥50% Class XII English. DOB 28 Oct 2003 and CGPA 8.30 fit.',
+      notes: 'Offline form via Embassy site when open. Graduates only (final marksheet).',
+      language: 'english',
+      hostelLikely: true,
+      officialUrl: 'https://www.indembkathmandu.gov.in/naf',
+      applyUrl: 'https://www.indembkathmandu.gov.in/naf',
+      examDate: ''
+    }]
+  });
+  assert.equal(r.ok, true, r.errors.join('; '));
+  assert.equal(r.errors.length, 0);
+});

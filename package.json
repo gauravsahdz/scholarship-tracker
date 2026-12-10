@@ -1,0 +1,9 @@
+{
+  "name": "scholarship-tracker",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/validate-scholarships.test.mjs",
+    "validate": "node scripts/validate-scholarships.mjs"
+  }
+}
