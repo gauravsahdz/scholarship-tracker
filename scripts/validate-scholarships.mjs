@@ -4,10 +4,29 @@ import { readFileSync } from 'node:fs';
 const FITS = new Set(['good', 'verify', 'exp', 'ineligible']);
 const DSTAT = new Set(['confirmed', 'expected', 'closed']);
 const LANG = new Set(['english', 'language_year', 'local']);
+export const AG_FIELDS = [
+  'Agronomy',
+  'Horticulture',
+  'Genetics & Plant Breeding',
+  'Plant Pathology',
+  'Entomology',
+  'Soil Science',
+  'Agricultural Economics',
+  'Agricultural Extension',
+  'Seed Science & Technology',
+  'Agricultural Biotechnology',
+  'Plant Physiology',
+  'Nematology',
+  'Agricultural Statistics',
+  'Agribusiness Management',
+  'Food Science & Technology',
+  'Forestry / Agroforestry',
+];
+const AG_FIELD_SET = new Set(AG_FIELDS);
 const REQUIRED = [
   'id','name','countryCode','location','deadline','deadlineNote','deadlineStatus',
   'intake','tuition','hostelFood','allowance','fit','eligibility','notes','language',
-  'hostelLikely','officialUrl','applyUrl','examDate'
+  'hostelLikely','officialUrl','applyUrl','examDate','fields'
 ];
 
 export function validateScholarships(data) {
@@ -36,6 +55,17 @@ export function validateScholarships(data) {
       if ('deadlineStatus' in s && !DSTAT.has(s.deadlineStatus)) errors.push(`${p}.deadlineStatus invalid`);
       if ('language' in s && !LANG.has(s.language)) errors.push(`${p}.language invalid`);
       if ('hostelLikely' in s && typeof s.hostelLikely !== 'boolean') errors.push(`${p}.hostelLikely must be boolean`);
+      if ('fields' in s) {
+        if (!Array.isArray(s.fields) || s.fields.length === 0) errors.push(`${p}.fields must be non-empty array`);
+        else {
+          const seen = new Set();
+          for (const f of s.fields) {
+            if (!AG_FIELD_SET.has(f)) errors.push(`${p}.fields invalid value: ${f}`);
+            if (seen.has(f)) errors.push(`${p}.fields duplicate: ${f}`);
+            seen.add(f);
+          }
+        }
+      }
       const dateOk = /^\d{4}-\d{2}-\d{2}$/.test(s.deadline);
       if (s.deadlineStatus === 'confirmed' || s.deadlineStatus === 'expected') {
         if (!dateOk) errors.push(`${p}.deadline required (YYYY-MM-DD) when deadlineStatus is ${s.deadlineStatus}`);

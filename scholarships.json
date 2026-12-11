@@ -1,8 +1,26 @@
 {
   "meta": {
-    "lastUpdated": "2026-12-10T21:00:00+05:30",
-    "researchedNote": "Almost no scheme includes free food; stipends cover meals. Confirm every Expected date on the official link before applying. Book IELTS/TOEFL early for ICCR 2027-28.",
-    "profileSummary": "Nepali · DOB 28 Oct 2003 · CGPA 8.30 · B.Sc. Ag India Aug 2026 · horticulture/plant sciences · English preferred; CN/KR/JP language year OK"
+    "lastUpdated": "2026-12-11T11:36:56+05:30",
+    "researchedNote": "Filter by M.Sc. Ag field below. Almost no scheme includes free food; stipends cover meals. Confirm every Expected date on the official link before applying. Book IELTS/TOEFL early for ICCR 2027-28.",
+    "profileSummary": "Nepali · DOB 28 Oct 2003 · CGPA 8.30 · B.Sc. Ag India Aug 2026 · M.Sc. Agriculture (all majors) · English preferred; CN/KR/JP language year OK",
+    "agFields": [
+      "Agronomy",
+      "Horticulture",
+      "Genetics & Plant Breeding",
+      "Plant Pathology",
+      "Entomology",
+      "Soil Science",
+      "Agricultural Economics",
+      "Agricultural Extension",
+      "Seed Science & Technology",
+      "Agricultural Biotechnology",
+      "Plant Physiology",
+      "Nematology",
+      "Agricultural Statistics",
+      "Agribusiness Management",
+      "Food Science & Technology",
+      "Forestry / Agroforestry"
+    ]
   },
   "scholarships": [
     {
@@ -24,7 +42,15 @@
       "hostelLikely": false,
       "officialUrl": "https://planthealth.upv.es/",
       "applyUrl": "https://planthealth.upv.es/user/create_applicant",
-      "examDate": ""
+      "examDate": "",
+      "fields": [
+        "Horticulture",
+        "Plant Pathology",
+        "Entomology",
+        "Agronomy",
+        "Plant Physiology",
+        "Nematology"
+      ]
     },
     {
       "id": "em",
@@ -45,7 +71,13 @@
       "hostelLikely": false,
       "officialUrl": "https://emplant-master.eu/",
       "applyUrl": "https://emplant-master.eu/",
-      "examDate": ""
+      "examDate": "",
+      "fields": [
+        "Genetics & Plant Breeding",
+        "Seed Science & Technology",
+        "Agricultural Biotechnology",
+        "Plant Physiology"
+      ]
     },
     {
       "id": "sh",
@@ -66,7 +98,25 @@
       "hostelLikely": true,
       "officialUrl": "https://stipendiumhungaricum.hu/",
       "applyUrl": "https://stipendiumhungaricum.hu/",
-      "examDate": ""
+      "examDate": "",
+      "fields": [
+        "Agronomy",
+        "Horticulture",
+        "Genetics & Plant Breeding",
+        "Plant Pathology",
+        "Entomology",
+        "Soil Science",
+        "Agricultural Economics",
+        "Agricultural Extension",
+        "Seed Science & Technology",
+        "Agricultural Biotechnology",
+        "Plant Physiology",
+        "Nematology",
+        "Agricultural Statistics",
+        "Agribusiness Management",
+        "Food Science & Technology",
+        "Forestry / Agroforestry"
+      ]
     },
     {
       "id": "csc",
@@ -87,7 +137,25 @@
       "hostelLikely": true,
       "officialUrl": "https://studyinchina.csc.edu.cn/",
       "applyUrl": "https://studyinchina.csc.edu.cn/",
-      "examDate": ""
+      "examDate": "",
+      "fields": [
+        "Agronomy",
+        "Horticulture",
+        "Genetics & Plant Breeding",
+        "Plant Pathology",
+        "Entomology",
+        "Soil Science",
+        "Agricultural Economics",
+        "Agricultural Extension",
+        "Seed Science & Technology",
+        "Agricultural Biotechnology",
+        "Plant Physiology",
+        "Nematology",
+        "Agricultural Statistics",
+        "Agribusiness Management",
+        "Food Science & Technology",
+        "Forestry / Agroforestry"
+      ]
     },
     {
       "id": "tb",
@@ -108,7 +176,25 @@
       "hostelLikely": true,
       "officialUrl": "https://turkiyeburslari.gov.tr/",
       "applyUrl": "https://tbbs.turkiyeburslari.gov.tr/Home/",
-      "examDate": ""
+      "examDate": "",
+      "fields": [
+        "Agronomy",
+        "Horticulture",
+        "Genetics & Plant Breeding",
+        "Plant Pathology",
+        "Entomology",
+        "Soil Science",
+        "Agricultural Economics",
+        "Agricultural Extension",
+        "Seed Science & Technology",
+        "Agricultural Biotechnology",
+        "Plant Physiology",
+        "Nematology",
+        "Agricultural Statistics",
+        "Agribusiness Management",
+        "Food Science & Technology",
+        "Forestry / Agroforestry"
+      ]
     },
     {
       "id": "gks",
@@ -129,7 +215,25 @@
       "hostelLikely": false,
       "officialUrl": "https://www.studyinkorea.go.kr/",
       "applyUrl": "https://np.mofa.go.kr/np-en/",
-      "examDate": ""
+      "examDate": "",
+      "fields": [
+        "Agronomy",
+        "Horticulture",
+        "Genetics & Plant Breeding",
+        "Plant Pathology",
+        "Entomology",
+        "Soil Science",
+        "Agricultural Economics",
+        "Agricultural Extension",
+        "Seed Science & Technology",
+        "Agricultural Biotechnology",
+        "Plant Physiology",
+        "Nematology",
+        "Agricultural Statistics",
+        "Agribusiness Management",
+        "Food Science & Technology",
+        "Forestry / Agroforestry"
+      ]
     },
     {
       "id": "icc",
@@ -150,7 +254,25 @@
       "hostelLikely": false,
       "officialUrl": "https://indembkathmandu.gov.in/sjss",
       "applyUrl": "https://a2ascholarships.iccr.gov.in/home/register",
-      "examDate": ""
+      "examDate": "",
+      "fields": [
+        "Agronomy",
+        "Horticulture",
+        "Genetics & Plant Breeding",
+        "Plant Pathology",
+        "Entomology",
+        "Soil Science",
+        "Agricultural Economics",
+        "Agricultural Extension",
+        "Seed Science & Technology",
+        "Agricultural Biotechnology",
+        "Plant Physiology",
+        "Nematology",
+        "Agricultural Statistics",
+        "Agribusiness Management",
+        "Food Science & Technology",
+        "Forestry / Agroforestry"
+      ]
     },
     {
       "id": "naf",
@@ -171,7 +293,25 @@
       "hostelLikely": true,
       "officialUrl": "https://www.indembkathmandu.gov.in/naf",
       "applyUrl": "https://www.indembkathmandu.gov.in/naf",
-      "examDate": ""
+      "examDate": "",
+      "fields": [
+        "Agronomy",
+        "Horticulture",
+        "Genetics & Plant Breeding",
+        "Plant Pathology",
+        "Entomology",
+        "Soil Science",
+        "Agricultural Economics",
+        "Agricultural Extension",
+        "Seed Science & Technology",
+        "Agricultural Biotechnology",
+        "Plant Physiology",
+        "Nematology",
+        "Agricultural Statistics",
+        "Agribusiness Management",
+        "Food Science & Technology",
+        "Forestry / Agroforestry"
+      ]
     },
     {
       "id": "wur",
@@ -192,7 +332,15 @@
       "hostelLikely": false,
       "officialUrl": "https://www.wur.nl/en/education-programmes/master/programmes/msc-plant-sciences-1.htm",
       "applyUrl": "https://www.wur.nl/en/education-programmes/master/application-registration.htm",
-      "examDate": ""
+      "examDate": "",
+      "fields": [
+        "Horticulture",
+        "Agronomy",
+        "Genetics & Plant Breeding",
+        "Plant Physiology",
+        "Agricultural Biotechnology",
+        "Seed Science & Technology"
+      ]
     },
     {
       "id": "mx",
@@ -213,7 +361,25 @@
       "hostelLikely": false,
       "officialUrl": "https://www.studyinjapan.go.jp/en/",
       "applyUrl": "https://www.np.emb-japan.go.jp/",
-      "examDate": ""
+      "examDate": "",
+      "fields": [
+        "Agronomy",
+        "Horticulture",
+        "Genetics & Plant Breeding",
+        "Plant Pathology",
+        "Entomology",
+        "Soil Science",
+        "Agricultural Economics",
+        "Agricultural Extension",
+        "Seed Science & Technology",
+        "Agricultural Biotechnology",
+        "Plant Physiology",
+        "Nematology",
+        "Agricultural Statistics",
+        "Agribusiness Management",
+        "Food Science & Technology",
+        "Forestry / Agroforestry"
+      ]
     },
     {
       "id": "da",
@@ -234,7 +400,25 @@
       "hostelLikely": false,
       "officialUrl": "https://www.daad.de/en/study-and-research-in-germany/scholarships/",
       "applyUrl": "https://www.daad.de/epos",
-      "examDate": ""
+      "examDate": "",
+      "fields": [
+        "Agronomy",
+        "Horticulture",
+        "Genetics & Plant Breeding",
+        "Plant Pathology",
+        "Entomology",
+        "Soil Science",
+        "Agricultural Economics",
+        "Agricultural Extension",
+        "Seed Science & Technology",
+        "Agricultural Biotechnology",
+        "Plant Physiology",
+        "Nematology",
+        "Agricultural Statistics",
+        "Agribusiness Management",
+        "Food Science & Technology",
+        "Forestry / Agroforestry"
+      ]
     },
     {
       "id": "cv",
@@ -255,7 +439,25 @@
       "hostelLikely": false,
       "officialUrl": "https://www.chevening.org/",
       "applyUrl": "https://www.chevening.org/",
-      "examDate": ""
+      "examDate": "",
+      "fields": [
+        "Agronomy",
+        "Horticulture",
+        "Genetics & Plant Breeding",
+        "Plant Pathology",
+        "Entomology",
+        "Soil Science",
+        "Agricultural Economics",
+        "Agricultural Extension",
+        "Seed Science & Technology",
+        "Agricultural Biotechnology",
+        "Plant Physiology",
+        "Nematology",
+        "Agricultural Statistics",
+        "Agribusiness Management",
+        "Food Science & Technology",
+        "Forestry / Agroforestry"
+      ]
     },
     {
       "id": "aa",
@@ -276,7 +478,25 @@
       "hostelLikely": false,
       "officialUrl": "https://australiaawardsnepal.org/",
       "applyUrl": "https://australiaawardsnepal.org/",
-      "examDate": ""
+      "examDate": "",
+      "fields": [
+        "Agronomy",
+        "Horticulture",
+        "Genetics & Plant Breeding",
+        "Plant Pathology",
+        "Entomology",
+        "Soil Science",
+        "Agricultural Economics",
+        "Agricultural Extension",
+        "Seed Science & Technology",
+        "Agricultural Biotechnology",
+        "Plant Physiology",
+        "Nematology",
+        "Agricultural Statistics",
+        "Agribusiness Management",
+        "Food Science & Technology",
+        "Forestry / Agroforestry"
+      ]
     },
     {
       "id": "fb",
@@ -297,7 +517,25 @@
       "hostelLikely": false,
       "officialUrl": "https://usefnepal.org/fulbright/ffsp/",
       "applyUrl": "https://usefnepal.org/fulbright/ffsp/program-information/",
-      "examDate": ""
+      "examDate": "",
+      "fields": [
+        "Agronomy",
+        "Horticulture",
+        "Genetics & Plant Breeding",
+        "Plant Pathology",
+        "Entomology",
+        "Soil Science",
+        "Agricultural Economics",
+        "Agricultural Extension",
+        "Seed Science & Technology",
+        "Agricultural Biotechnology",
+        "Plant Physiology",
+        "Nematology",
+        "Agricultural Statistics",
+        "Agribusiness Management",
+        "Food Science & Technology",
+        "Forestry / Agroforestry"
+      ]
     },
     {
       "id": "dsu",
@@ -318,7 +556,25 @@
       "hostelLikely": true,
       "officialUrl": "https://www.dsu.toscana.it/",
       "applyUrl": "https://www.dsu.toscana.it/",
-      "examDate": ""
+      "examDate": "",
+      "fields": [
+        "Agronomy",
+        "Horticulture",
+        "Genetics & Plant Breeding",
+        "Plant Pathology",
+        "Entomology",
+        "Soil Science",
+        "Agricultural Economics",
+        "Agricultural Extension",
+        "Seed Science & Technology",
+        "Agricultural Biotechnology",
+        "Plant Physiology",
+        "Nematology",
+        "Agricultural Statistics",
+        "Agribusiness Management",
+        "Food Science & Technology",
+        "Forestry / Agroforestry"
+      ]
     },
     {
       "id": "od",
@@ -339,7 +595,25 @@
       "hostelLikely": false,
       "officialUrl": "https://od.globaluni.ru/",
       "applyUrl": "https://od.globaluni.ru/",
-      "examDate": ""
+      "examDate": "",
+      "fields": [
+        "Agronomy",
+        "Horticulture",
+        "Genetics & Plant Breeding",
+        "Plant Pathology",
+        "Entomology",
+        "Soil Science",
+        "Agricultural Economics",
+        "Agricultural Extension",
+        "Seed Science & Technology",
+        "Agricultural Biotechnology",
+        "Plant Physiology",
+        "Nematology",
+        "Agricultural Statistics",
+        "Agribusiness Management",
+        "Food Science & Technology",
+        "Forestry / Agroforestry"
+      ]
     },
     {
       "id": "si",
@@ -360,7 +634,25 @@
       "hostelLikely": false,
       "officialUrl": "https://si.se/en/apply/scholarships/swedish-institute-scholarships-for-global-professionals/",
       "applyUrl": "https://si.se/en/apply/scholarships/swedish-institute-scholarships-for-global-professionals/",
-      "examDate": ""
+      "examDate": "",
+      "fields": [
+        "Agronomy",
+        "Horticulture",
+        "Genetics & Plant Breeding",
+        "Plant Pathology",
+        "Entomology",
+        "Soil Science",
+        "Agricultural Economics",
+        "Agricultural Extension",
+        "Seed Science & Technology",
+        "Agricultural Biotechnology",
+        "Plant Physiology",
+        "Nematology",
+        "Agricultural Statistics",
+        "Agribusiness Management",
+        "Food Science & Technology",
+        "Forestry / Agroforestry"
+      ]
     }
   ]
 }

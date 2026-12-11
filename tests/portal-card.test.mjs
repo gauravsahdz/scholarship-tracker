@@ -23,12 +23,14 @@ test('card shows calendar date and note for expected deadline', () => {
     deadline: '2027-01-15', deadlineNote: 'not confirmed yet', deadlineStatus: 'expected',
     intake: 'i', tuition: 't', hostelFood: 'h', allowance: 'a', fit: 'good',
     eligibility: 'e', notes: 'n', language: 'english', hostelLikely: false,
-    officialUrl: 'https://example.com', applyUrl: '', examDate: ''
+    officialUrl: 'https://example.com', applyUrl: '', examDate: '',
+    fields: ['Horticulture', 'Agronomy']
   });
   const html = card(x);
   assert.match(html, /Expected ~ 15 Jan 2027/);
   assert.match(html, /not confirmed yet/);
   assert.match(html, /~\d+ days left/);
+  assert.match(html, /Horticulture/);
   assert.doesNotMatch(html, /null days left/);
 });
 
@@ -38,7 +40,8 @@ test('card uses note in badge when expected status lacks a date', () => {
     deadline: '', deadlineNote: 'Date unclear — check portal', deadlineStatus: 'expected',
     intake: 'i', tuition: 't', hostelFood: 'h', allowance: 'a', fit: 'good',
     eligibility: 'e', notes: 'n', language: 'english', hostelLikely: false,
-    officialUrl: 'https://example.com', applyUrl: '', examDate: ''
+    officialUrl: 'https://example.com', applyUrl: '', examDate: '',
+    fields: ['Soil Science']
   });
   const html = card(x);
   assert.match(html, /Date unclear — check portal/);

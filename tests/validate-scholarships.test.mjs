@@ -21,7 +21,8 @@ test('rejects scholarship missing applyUrl key', () => {
       deadline: '2027-05-01', deadlineNote: '', deadlineStatus: 'expected',
       intake: 'i', tuition: 't', hostelFood: 'h', allowance: 'a',
       fit: 'good', eligibility: 'e', notes: 'n', language: 'english',
-      hostelLikely: true, officialUrl: 'https://example.com', examDate: ''
+      hostelLikely: true, officialUrl: 'https://example.com', examDate: '',
+      fields: ['Horticulture']
     }]
   });
   assert.equal(r.ok, false);
@@ -54,7 +55,8 @@ test('accepts valid minimal document', () => {
       hostelLikely: true,
       officialUrl: 'https://www.indembkathmandu.gov.in/naf',
       applyUrl: 'https://www.indembkathmandu.gov.in/naf',
-      examDate: ''
+      examDate: '',
+      fields: ['Agronomy', 'Horticulture']
     }]
   });
   assert.equal(r.ok, true, r.errors.join('; '));
@@ -73,7 +75,8 @@ test('rejects empty enum strings when key present', () => {
       deadline: '2027-05-01', deadlineNote: '', deadlineStatus: 'expected',
       intake: 'i', tuition: 't', hostelFood: 'h', allowance: 'a',
       fit: 'good', eligibility: 'e', notes: 'n', language: 'english',
-      hostelLikely: true, officialUrl: 'https://example.com', applyUrl: 'https://example.com/apply', examDate: ''
+      hostelLikely: true, officialUrl: 'https://example.com', applyUrl: 'https://example.com/apply', examDate: '',
+      fields: ['Horticulture']
     }]
   };
   for (const field of ['fit', 'deadlineStatus', 'language']) {
@@ -97,7 +100,8 @@ test('requires YYYY-MM-DD deadline when status is confirmed or expected', () => 
       deadline: '', deadlineNote: 'TBC', deadlineStatus: 'expected',
       intake: 'i', tuition: 't', hostelFood: 'h', allowance: 'a',
       fit: 'good', eligibility: 'e', notes: 'n', language: 'english',
-      hostelLikely: true, officialUrl: 'https://example.com', applyUrl: 'https://example.com/apply', examDate: ''
+      hostelLikely: true, officialUrl: 'https://example.com', applyUrl: 'https://example.com/apply', examDate: '',
+      fields: ['Horticulture']
     }]
   };
   let r = validateScholarships(base);
@@ -118,5 +122,9 @@ test('includes required scheme ids from spec', async () => {
   const ids = new Set(data.scholarships.map(s => s.id));
   for (const id of ['ph','em','sh','csc','tb','gks','icc','naf','wur','mx','da','cv','aa','fb','dsu','od','si']) {
     assert.ok(ids.has(id), `missing id ${id}`);
+  }
+  assert.ok(Array.isArray(data.meta.agFields) && data.meta.agFields.length >= 10);
+  for (const s of data.scholarships) {
+    assert.ok(Array.isArray(s.fields) && s.fields.length > 0, `${s.id} needs fields`);
   }
 });

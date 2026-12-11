@@ -1,10 +1,10 @@
 # Master’s Scholarship Tracker
 
-Personal single-page portal for fully funded master’s scholarships in **horticulture / plant sciences**, curated in `scholarships.json` and rendered by `index.html`.
+Personal single-page portal for fully funded master’s scholarships across **M.Sc. Agriculture fields** (Agronomy, Horticulture, Plant Breeding, Soil Science, and more), curated in `scholarships.json` and rendered by `index.html`.
 
 ## Applicant profile
 
-Nepali citizen · DOB 28 Oct 2003 · CGPA 8.30 · B.Sc. Agriculture (India), completing ~Aug 2026 · horticulture/plant sciences · English-taught preferred; Chinese/Korean/Japanese language-year routes OK · IELTS/TOEFL planned.
+Nepali citizen · DOB 28 Oct 2003 · CGPA 8.30 · B.Sc. Agriculture (India), completing ~Aug 2026 · any M.Sc. Ag major · English-taught preferred; Chinese/Korean/Japanese language-year routes OK · IELTS/TOEFL planned.
 
 The portal header uses `meta.profileSummary` from the JSON for the live profile line.
 
