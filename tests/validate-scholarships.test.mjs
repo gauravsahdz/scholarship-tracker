@@ -51,6 +51,7 @@ test('accepts valid minimal document', () => {
       fit: 'good',
       eligibility: 'Nepali; age ≤25 on 1 Jul of year; ≥60% B.Sc. Ag; ≥50% Class XII English. DOB 28 Oct 2003 and CGPA 8.30 fit.',
       notes: 'Offline form via Embassy site when open. Graduates only (final marksheet).',
+      afterMasters: 'No job from the scheme; Nepal–India arrangements allow living/working in India; return to Nepal is optional.',
       language: 'english',
       hostelLikely: true,
       officialUrl: 'https://www.indembkathmandu.gov.in/naf',
@@ -74,7 +75,7 @@ test('rejects empty enum strings when key present', () => {
       id: 'x', name: 'n', countryCode: 'India', location: 'l',
       deadline: '2027-05-01', deadlineNote: '', deadlineStatus: 'expected',
       intake: 'i', tuition: 't', hostelFood: 'h', allowance: 'a',
-      fit: 'good', eligibility: 'e', notes: 'n', language: 'english',
+      fit: 'good', eligibility: 'e', notes: 'n', afterMasters: 'Stay/return note', language: 'english',
       hostelLikely: true, officialUrl: 'https://example.com', applyUrl: 'https://example.com/apply', examDate: '',
       fields: ['Horticulture']
     }]
@@ -99,7 +100,7 @@ test('requires YYYY-MM-DD deadline when status is confirmed or expected', () => 
       id: 'x', name: 'n', countryCode: 'India', location: 'l',
       deadline: '', deadlineNote: 'TBC', deadlineStatus: 'expected',
       intake: 'i', tuition: 't', hostelFood: 'h', allowance: 'a',
-      fit: 'good', eligibility: 'e', notes: 'n', language: 'english',
+      fit: 'good', eligibility: 'e', notes: 'n', afterMasters: 'Stay/return note', language: 'english',
       hostelLikely: true, officialUrl: 'https://example.com', applyUrl: 'https://example.com/apply', examDate: '',
       fields: ['Horticulture']
     }]
@@ -126,5 +127,6 @@ test('includes required scheme ids from spec', async () => {
   assert.ok(Array.isArray(data.meta.agFields) && data.meta.agFields.length >= 10);
   for (const s of data.scholarships) {
     assert.ok(Array.isArray(s.fields) && s.fields.length > 0, `${s.id} needs fields`);
+    assert.ok(typeof s.afterMasters === 'string' && s.afterMasters.trim(), `${s.id} needs afterMasters`);
   }
 });

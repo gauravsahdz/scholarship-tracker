@@ -25,7 +25,7 @@ export const AG_FIELDS = [
 const AG_FIELD_SET = new Set(AG_FIELDS);
 const REQUIRED = [
   'id','name','countryCode','location','deadline','deadlineNote','deadlineStatus',
-  'intake','tuition','hostelFood','allowance','fit','eligibility','notes','language',
+  'intake','tuition','hostelFood','allowance','fit','eligibility','notes','afterMasters','language',
   'hostelLikely','officialUrl','applyUrl','examDate','fields'
 ];
 
@@ -55,6 +55,9 @@ export function validateScholarships(data) {
       if ('deadlineStatus' in s && !DSTAT.has(s.deadlineStatus)) errors.push(`${p}.deadlineStatus invalid`);
       if ('language' in s && !LANG.has(s.language)) errors.push(`${p}.language invalid`);
       if ('hostelLikely' in s && typeof s.hostelLikely !== 'boolean') errors.push(`${p}.hostelLikely must be boolean`);
+      if ('afterMasters' in s && (typeof s.afterMasters !== 'string' || !s.afterMasters.trim())) {
+        errors.push(`${p}.afterMasters must be non-empty string`);
+      }
       if ('fields' in s) {
         if (!Array.isArray(s.fields) || s.fields.length === 0) errors.push(`${p}.fields must be non-empty array`);
         else {
