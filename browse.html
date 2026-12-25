@@ -4,12 +4,26 @@
   <meta charset="utf-8">
   <title>Browse scholarships · Scholar</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" href="css/app.css?v=8">
+  <link rel="stylesheet" href="css/app.css?v=9">
+  <link rel="icon" href="assets/favicon-light.png" type="image/png" media="(prefers-color-scheme: light)">
+  <link rel="icon" href="assets/favicon-dark.png" type="image/png" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="assets/favicon-dark.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-light.png">
+  <script>
+    try {
+      const saved = localStorage.getItem("sch-theme");
+      const theme = saved === "dark" || saved === "light" ? saved : (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.dataset.theme = theme;
+    } catch (e) {}
+  </script>
 </head>
 <body>
   <header class="nav">
     <div class="wrap nav-inner">
-      <a class="brand" href="index.html">Scholar</a>
+      <a class="brand" href="index.html" aria-label="Scholar home">
+        <img class="brand-logo brand-logo-light" src="assets/scholarship-light.png" alt="" width="141" height="40">
+        <img class="brand-logo brand-logo-dark" src="assets/scholarship-dark.png" alt="" width="141" height="40">
+      </a>
       <nav>
         <a href="browse.html" aria-current="page">Browse</a>
         <a href="saved.html">Saved</a>
