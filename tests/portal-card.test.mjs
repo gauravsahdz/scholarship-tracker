@@ -35,3 +35,12 @@ test('closed awards stay marked closed', () => {
   assert.equal(isClosed(s), true);
   assert.match(statusPill(s), /Closed/);
 });
+
+test('open catalogue rows without a date are not treated as closed', () => {
+  const s = {
+    id: 'dd', name: 'Directory', location: 'Germany', countryCode: 'Germany',
+    deadline: '', deadlineNote: 'See official database', deadlineStatus: 'expected',
+    levels: ['masters'], fields: ['Any field'], fit: 'verify'
+  };
+  assert.equal(isClosed(s), false);
+});

@@ -20,7 +20,7 @@ function formatDate(deadline) {
 }
 
 function isClosed(s) {
-  return s.deadlineStatus === "closed" || s.fit === "ineligible" || (s.deadline && daysLeft(s.deadline) < 0);
+  return s.deadlineStatus === "closed" || s.fit === "ineligible" || Boolean(s.deadline && daysLeft(s.deadline) < 0);
 }
 
 function statusPill(s) {
@@ -152,7 +152,9 @@ async function bootBrowse() {
   }
 
   ["q", "level", "field", "country", "hc", "so"].forEach((id) => {
-    if ($(id)) $(id).addEventListener("input", render);
+    if (!$(id)) return;
+    $(id).addEventListener("input", render);
+    $(id).addEventListener("change", render);
   });
   render();
 }
