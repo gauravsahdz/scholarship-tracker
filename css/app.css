@@ -52,6 +52,15 @@ h1 { margin: 0; font-size: clamp(2.1rem, 5vw, 3.6rem); letter-spacing: -0.045em;
   width: 100%; border: 1px solid var(--line); background: var(--card);
   border-radius: 999px; padding: 13px 16px; font: inherit; color: var(--ink);
 }
+select {
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='none' stroke='%23161513' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round' d='M1.2 1.4 6 6.2 10.8 1.4'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  background-size: 12px 8px;
+  padding-right: 38px;
+}
 .btn, button.btn {
   border: 0; background: var(--accent); color: white; border-radius: 999px;
   padding: 12px 18px; font: inherit; font-weight: 600; text-decoration: none;
@@ -94,6 +103,7 @@ h1 { margin: 0; font-size: clamp(2.1rem, 5vw, 3.6rem); letter-spacing: -0.045em;
   display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0;
 }
 .filters select, .filters input[type="search"] { width: auto; min-width: 150px; border-radius: 12px; padding: 10px 12px; }
+.filters select { padding-right: 38px; min-width: 168px; }
 .filters input[type="search"] { flex: 1; min-width: 180px; }
 .check { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 0.92rem; }
 .detail { display: grid; grid-template-columns: 1.4fr 0.8fr; gap: 28px; }
