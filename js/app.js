@@ -284,7 +284,7 @@ function profileNote(profile) {
   const bits = [];
   if (profile.level) bits.push(LEVEL_LABEL[profile.level] || profile.level);
   if (profile.field) bits.push(profile.field);
-  if (profile.home) bits.push("from " + profile.home);
+  if (profile.home) bits.push(profile.home);
   return bits.length ? "Open awards for " + bits.join(" · ") + "." : "";
 }
 
