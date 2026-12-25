@@ -1,5 +1,14 @@
 const LEVEL_LABEL = { ug: "Undergraduate", masters: "Master’s", phd: "PhD" };
 const HOME_COUNTRIES = ["Nepal", "India", "Bangladesh", "Pakistan", "Sri Lanka", "Nigeria", "Kenya", "Ghana", "Other"];
+const FUNDING_LABEL = { full: "Full funding", partial: "Partial funding" };
+const LANGUAGE_LABEL = { english: "English-taught", language_year: "Language year" };
+const CHECKS = [
+  ["page", "Official page checked"],
+  ["form", "Application form"],
+  ["docs", "Academic documents"],
+  ["test", "English test or waiver"],
+  ["refs", "Recommendation letters"]
+];
 const REPORT_EMAIL = "sahgaurav33@gmail.com";
 
 function $(id) { return document.getElementById(id); }
@@ -154,6 +163,39 @@ function matchesHome(s, home) {
   return open.includes(home);
 }
 
+function matchesFunding(s, funding) {
+  if (!funding) return true;
+  if (funding === "full") return s.funding === "full";
+  if (funding === "partial") return s.funding === "partial" || s.funding === "tuition";
+  return s.funding === funding;
+}
+
+function matchesLanguage(s, language) {
+  if (!language) return true;
+  return s.language === language;
+}
+
+function matchesProfile(s, profile) {
+  if (!profile) return false;
+  if (isClosed(s)) return false;
+  if (profile.level && !(s.levels || []).includes(profile.level)) return false;
+  if (!matchesDiscipline(s, profile.field)) return false;
+  return matchesHome(s, profile.home);
+}
+
+function profileActive(profile) {
+  return Boolean(profile && (profile.home || profile.level || profile.field));
+}
+
+function checklistState(state) {
+  return (state && state.checks) || {};
+}
+
+function checklistDone(state) {
+  const checks = checklistState(state);
+  return CHECKS.filter(([id]) => checks[id]).length;
+}
+
 function sortScholarships(list, sort) {
   const copy = list.slice();
   copy.sort((a, b) => {
@@ -172,6 +214,8 @@ function emptyBrowseMessage(filters) {
   if (filters.field) bits.push(filters.field);
   if (filters.country) bits.push(filters.country);
   if (filters.home) bits.push("applicants from " + filters.home);
+  if (filters.funding) bits.push(FUNDING_LABEL[filters.funding] || filters.funding);
+  if (filters.language) bits.push(LANGUAGE_LABEL[filters.language] || filters.language);
   if (filters.q) bits.push("“" + filters.q + "”");
   if (!bits.length) return "Nothing matches these filters. Try clearing search or showing closed awards.";
   return "No scholarships match " + bits.join(" · ") + ". Try a wider filter.";
@@ -204,6 +248,46 @@ function saveHomePref(value) {
   try { localStorage.setItem("sch-home", value || ""); } catch (e) {}
 }
 
+function profilePref() {
+  try {
+    const saved = JSON.parse(localStorage.getItem("sch-profile") || "{}");
+    return {
+      home: saved.home || homePref() || "",
+      level: saved.level || "",
+      field: saved.field || ""
+    };
+  } catch (e) {
+    return { home: homePref() || "", level: "", field: "" };
+  }
+}
+
+function saveProfilePref(profile) {
+  const next = {
+    home: (profile && profile.home) || "",
+    level: (profile && profile.level) || "",
+    field: (profile && profile.field) || ""
+  };
+  try { localStorage.setItem("sch-profile", JSON.stringify(next)); } catch (e) {}
+  saveHomePref(next.home);
+  return next;
+}
+
+function profileQuery(profile) {
+  const params = new URLSearchParams();
+  if (profile.home) params.set("home", profile.home);
+  if (profile.level) params.set("level", profile.level);
+  if (profile.field) params.set("field", profile.field);
+  return params.toString();
+}
+
+function profileNote(profile) {
+  const bits = [];
+  if (profile.level) bits.push(LEVEL_LABEL[profile.level] || profile.level);
+  if (profile.field) bits.push(profile.field);
+  if (profile.home) bits.push("from " + profile.home);
+  return bits.length ? "Open awards for " + bits.join(" · ") + "." : "";
+}
+
 function setUpdated(meta) {
   const el = $("updated");
   if (!el || !meta || !meta.lastUpdated) return;
@@ -217,6 +301,40 @@ function rowHtml(s) {
     "<div><h3>" + s.name + "</h3><div class=\"meta\">" +
     s.location + " · " + levelText(s) + " · " + fieldText(s) +
     "</div></div>" + statusPill(s) + "</a>";
+}
+
+function checklistHtml(id, state) {
+  const checks = checklistState(state);
+  const done = checklistDone(state);
+  return '<div class="checklist" data-id="' + id + '">' +
+    '<p class="check-progress">' + done + " of " + CHECKS.length + " ready</p>" +
+    CHECKS.map(([key, label]) =>
+      '<label class="check"><input type="checkbox" data-check="' + key + '"' + (checks[key] ? " checked" : "") + "> " + label + "</label>"
+    ).join("") +
+    "</div>";
+}
+
+function savedItemHtml(s, state) {
+  return '<article class="saved-item">' + rowHtml(s) + checklistHtml(s.id, state) + "</article>";
+}
+
+function bindChecklist(root) {
+  if (!root || root.dataset.checkBound) return;
+  root.dataset.checkBound = "1";
+  root.addEventListener("change", (event) => {
+    const input = event.target.closest("input[data-check]");
+    if (!input) return;
+    const box = input.closest(".checklist");
+    if (!box) return;
+    const id = box.dataset.id;
+    const next = storage();
+    next[id] = next[id] || {};
+    next[id].checks = next[id].checks || {};
+    next[id].checks[input.dataset.check] = input.checked;
+    saveStorage(next);
+    const progress = box.querySelector(".check-progress");
+    if (progress) progress.textContent = checklistDone(next[id]) + " of " + CHECKS.length + " ready";
+  });
 }
 
 function fillSelect(select, values, placeholder) {
@@ -242,6 +360,8 @@ function browseParams() {
   if ($("field") && $("field").value) params.set("field", $("field").value);
   if ($("country") && $("country").value) params.set("country", $("country").value);
   if ($("home") && $("home").value) params.set("home", $("home").value);
+  if ($("funding") && $("funding").value) params.set("funding", $("funding").value);
+  if ($("language") && $("language").value) params.set("lang", $("language").value);
   if ($("sort") && $("sort").value && $("sort").value !== "deadline") params.set("sort", $("sort").value);
   if ($("hc") && !$("hc").checked) params.set("closed", "1");
   return params;
@@ -347,12 +467,56 @@ function notifySoon(list) {
   try { localStorage.setItem("sch-notified", JSON.stringify(seen)); } catch (e) {}
 }
 
+function fillProfileControls(data, profile) {
+  fillSelect($("home"), HOME_COUNTRIES, "Any nationality");
+  fillSelect($("level"), data.meta.levels || [], "All levels");
+  fillSelect($("field"), (data.meta.disciplines || []).filter((d) => d !== "Any field"), "All fields");
+  if ($("home")) $("home").value = profile.home || "";
+  if ($("level")) $("level").value = profile.level || "";
+  if ($("field")) $("field").value = profile.field || "";
+}
+
+function renderForYou(data, profile) {
+  const section = $("for-you-section");
+  if (!section) return;
+  if (!profileActive(profile)) {
+    section.hidden = true;
+    return;
+  }
+  const list = sortScholarships(data.scholarships.filter((s) => matchesProfile(s, profile)), "deadline");
+  section.hidden = false;
+  if ($("for-you-note")) $("for-you-note").textContent = profileNote(profile);
+  $("for-you").innerHTML = list.length
+    ? list.slice(0, 6).map(rowHtml).join("")
+    : '<div class="empty">No open scholarships match this search. Try a wider field or level.</div>';
+  if ($("for-you-more")) {
+    const query = profileQuery(profile);
+    $("for-you-more").href = "browse.html" + (query ? "?" + query : "");
+    $("for-you-more").hidden = !list.length;
+  }
+  rise($("for-you").children);
+}
+
 async function bootHome() {
   bindMotion();
   if ($("soon")) $("soon").innerHTML = '<div class="empty">Loading scholarships…</div>';
   const data = await loadData();
   setUpdated(data.meta);
   showReminders(data);
+  let profile = profilePref();
+  fillProfileControls(data, profile);
+  renderForYou(data, profile);
+  ["home", "level", "field"].forEach((id) => {
+    if (!$(id)) return;
+    $(id).addEventListener("change", () => {
+      profile = saveProfilePref({
+        home: $("home").value,
+        level: $("level").value,
+        field: $("field").value
+      });
+      renderForYou(data, profile);
+    });
+  });
   const open = data.scholarships
     .filter((s) => !isClosed(s) && s.deadline)
     .sort((a, b) => a.deadline.localeCompare(b.deadline))
@@ -362,7 +526,9 @@ async function bootHome() {
   $("home-search").addEventListener("submit", (e) => {
     e.preventDefault();
     const q = $("q").value.trim();
-    go("browse.html" + (q ? "?q=" + encodeURIComponent(q) : ""));
+    const params = new URLSearchParams(profileQuery(profilePref()));
+    if (q) params.set("q", q);
+    go("browse.html" + (params.toString() ? "?" + params.toString() : ""));
   });
 }
 
@@ -378,6 +544,12 @@ async function bootBrowse() {
   fillSelect($("field"), (data.meta.disciplines || []).filter((d) => d !== "Any field"), "All fields");
   fillSelect($("country"), [...new Set(data.scholarships.map((s) => s.countryCode))].sort(), "All countries");
   fillSelect($("home"), HOME_COUNTRIES, "Any nationality");
+  if ($("funding")) {
+    $("funding").innerHTML = '<option value="">Any funding</option><option value="full">Full funding</option><option value="partial">Partial funding</option>';
+  }
+  if ($("language")) {
+    $("language").innerHTML = '<option value="">Any language</option><option value="english">English-taught</option><option value="language_year">Language year</option>';
+  }
   if ($("sort")) {
     $("sort").innerHTML = '<option value="deadline">Sort by deadline</option><option value="name">Sort by name</option><option value="country">Sort by country</option>';
   }
@@ -387,6 +559,8 @@ async function bootBrowse() {
   if (params.get("country")) $("country").value = params.get("country");
   if (params.get("home")) $("home").value = params.get("home");
   else if (homePref()) $("home").value = homePref();
+  if (params.get("funding") && $("funding")) $("funding").value = params.get("funding");
+  if (params.get("lang") && $("language")) $("language").value = params.get("lang");
   if (params.get("sort")) $("sort").value = params.get("sort");
   if (params.get("closed") === "1") $("hc").checked = false;
 
@@ -397,6 +571,8 @@ async function bootBrowse() {
       field: $("field").value,
       country: $("country").value,
       home: $("home").value,
+      funding: $("funding") ? $("funding").value : "",
+      language: $("language") ? $("language").value : "",
       sort: $("sort").value || "deadline",
       hideClosed: $("hc").checked
     };
@@ -409,6 +585,8 @@ async function bootBrowse() {
         && matchesDiscipline(s, filters.field)
         && (!filters.country || s.countryCode === filters.country)
         && matchesHome(s, filters.home)
+        && matchesFunding(s, filters.funding)
+        && matchesLanguage(s, filters.language)
         && (!filters.hideClosed || !isClosed(s));
     });
     list = sortScholarships(list, filters.sort);
@@ -426,7 +604,7 @@ async function bootBrowse() {
   }
 
   if ($("q")) $("q").addEventListener("input", () => render(false));
-  ["level", "field", "country", "home", "sort", "hc"].forEach((id) => {
+  ["level", "field", "country", "home", "funding", "language", "sort", "hc"].forEach((id) => {
     if (!$(id)) return;
     $(id).addEventListener("change", () => render(true));
   });
@@ -481,10 +659,16 @@ async function bootDetail() {
     (canCalendar ? '<button class="btn ghost" id="calendar" type="button">Add to calendar</button>' : "") +
     '<button class="btn ghost' + (state.s ? " is-on" : "") + '" id="save" type="button">' + (state.s ? "Saved" : "Save") + "</button>" +
     '<button class="btn ghost' + (state.a ? " is-on" : "") + '" id="applied" type="button">' + (state.a ? "Applied" : "Mark applied") + "</button>" +
+    '<div id="detail-check">' + ((state.s || state.a) ? checklistHtml(s.id, state) : "") + "</div>" +
     '<a class="text-link" href="' + reportHref(s) + '">Report a wrong deadline</a>' +
     "</aside>";
   rise($("detail").children);
+  bindChecklist($("detail-check"));
   if ($("calendar")) $("calendar").onclick = () => downloadIcs(s);
+  function refreshChecklist() {
+    const current = storage()[s.id] || {};
+    $("detail-check").innerHTML = (current.s || current.a) ? checklistHtml(s.id, current) : "";
+  }
   $("save").onclick = () => {
     const next = storage();
     next[s.id] = next[s.id] || {};
@@ -493,6 +677,7 @@ async function bootDetail() {
     $("save").textContent = next[s.id].s ? "Saved" : "Save";
     $("save").classList.toggle("is-on", Boolean(next[s.id].s));
     pulse($("save"));
+    refreshChecklist();
     showReminders(data);
   };
   $("applied").onclick = () => {
@@ -503,13 +688,14 @@ async function bootDetail() {
     $("applied").textContent = next[s.id].a ? "Applied" : "Mark applied";
     $("applied").classList.toggle("is-on", Boolean(next[s.id].a));
     pulse($("applied"));
+    refreshChecklist();
     showReminders(data);
   };
 }
 
-function groupHtml(title, list, emptyText) {
+function groupHtml(title, list, emptyText, saved) {
   return '<section class="saved-group"><h2>' + title + "</h2>" +
-    (list.length ? '<div class="list">' + list.map(rowHtml).join("") + "</div>" : '<div class="empty">' + emptyText + "</div>") +
+    (list.length ? '<div class="list">' + list.map((s) => savedItemHtml(s, saved[s.id] || {})).join("") + "</div>" : '<div class="empty">' + emptyText + "</div>") +
     "</section>";
 }
 
@@ -526,9 +712,10 @@ async function bootSaved() {
     $("saved-groups").innerHTML = '<div class="empty">Nothing saved yet. Open a scholarship and tap Save.</div>';
   } else {
     $("saved-groups").innerHTML =
-      groupHtml("Applied", applied, "No applications marked yet.") +
-      groupHtml("Saved", onlySaved, "No other saved scholarships.");
+      groupHtml("Applied", applied, "No applications marked yet.", saved) +
+      groupHtml("Saved", onlySaved, "No other saved scholarships.", saved);
   }
+  bindChecklist($("saved-groups"));
   rise($("saved-groups").querySelectorAll(".row, .empty"));
 }
 
@@ -540,5 +727,5 @@ async function bootAbout() {
 }
 
 window.ScholarApp = {
-  daysLeft, formatDate, isClosed, statusPill, matchesDiscipline, matchesHome, sortScholarships, emptyBrowseMessage, icsText, loadData, rowHtml
+  daysLeft, formatDate, isClosed, statusPill, matchesDiscipline, matchesHome, matchesFunding, matchesLanguage, matchesProfile, checklistDone, sortScholarships, emptyBrowseMessage, icsText, loadData, rowHtml
 };

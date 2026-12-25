@@ -11,7 +11,7 @@ const script = readFileSync(resolve(root, 'js/app.js'), 'utf8');
 const sandbox = { window: {}, document: { getElementById: () => null }, localStorage: { getItem: () => '{}', setItem: () => {} }, URLSearchParams, console };
 vm.createContext(sandbox);
 vm.runInContext(script, sandbox);
-const { statusPill, rowHtml, isClosed, matchesHome, emptyBrowseMessage, icsText } = sandbox.window.ScholarApp;
+const { statusPill, rowHtml, isClosed, matchesHome, matchesFunding, matchesLanguage, matchesProfile, checklistDone, emptyBrowseMessage, icsText } = sandbox.window.ScholarApp;
 
 test('row shows expected days and links to the detail page', () => {
   const s = {
@@ -45,10 +45,35 @@ test('home-country filter hides awards closed to that nationality', () => {
 });
 
 test('empty browse message names the active filters', () => {
-  const text = emptyBrowseMessage({ level: 'phd', country: 'South Korea', home: 'Nepal', q: '' });
+  const text = emptyBrowseMessage({ level: 'phd', country: 'South Korea', home: 'Nepal', funding: 'full', language: 'english', q: '' });
   assert.match(text, /PhD/);
   assert.match(text, /South Korea/);
   assert.match(text, /Nepal/);
+  assert.match(text, /Full funding/);
+  assert.match(text, /English-taught/);
+});
+
+test('funding and language filters use the catalogue fields', () => {
+  assert.equal(matchesFunding({ funding: 'full' }, 'full'), true);
+  assert.equal(matchesFunding({ funding: 'partial' }, 'full'), false);
+  assert.equal(matchesFunding({ funding: 'tuition' }, 'partial'), true);
+  assert.equal(matchesLanguage({ language: 'english' }, 'english'), true);
+  assert.equal(matchesLanguage({ language: 'language_year' }, 'english'), false);
+});
+
+test('profile feed keeps open awards that match level, field, and nationality', () => {
+  const open = {
+    deadline: '2027-06-01', deadlineStatus: 'expected',
+    levels: ['masters'], fields: ['Medicine & health'], homeCountries: ['Nepal']
+  };
+  assert.equal(matchesProfile(open, { home: 'Nepal', level: 'masters', field: 'Medicine & health' }), true);
+  assert.equal(matchesProfile(open, { home: 'India', level: 'masters', field: 'Medicine & health' }), false);
+  assert.equal(matchesProfile({ ...open, deadlineStatus: 'closed' }, { level: 'masters' }), false);
+});
+
+test('checklist progress counts ticked items only', () => {
+  assert.equal(checklistDone({ checks: { page: true, docs: true } }), 2);
+  assert.equal(checklistDone({}), 0);
 });
 
 test('calendar export marks expected dates and includes the official link', () => {
