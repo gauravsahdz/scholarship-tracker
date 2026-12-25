@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <title>Browse scholarships · Scholar</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" href="css/app.css?v=4">
+  <link rel="stylesheet" href="css/app.css?v=6">
 </head>
 <body>
   <header class="nav">
@@ -19,15 +19,18 @@
   </header>
   <main class="wrap page">
     <h1>Browse</h1>
-    <p class="muted" id="count"></p>
+    <p class="muted" id="count">Loading…</p>
     <div class="filters">
       <input id="q" type="search" placeholder="Search" aria-label="Search">
+      <select id="home" aria-label="Your nationality"></select>
       <select id="level" aria-label="Level"></select>
       <select id="field" aria-label="Field"></select>
-      <select id="country" aria-label="Country"></select>
+      <select id="country" aria-label="Host country"></select>
+      <select id="sort" aria-label="Sort"></select>
       <label class="check"><input type="checkbox" id="hc" checked> Hide closed</label>
+      <button class="btn ghost" id="share" type="button">Copy link</button>
     </div>
-    <div class="list" id="list"></div>
+    <div class="list" id="list"><div class="empty">Loading scholarships…</div></div>
   </main>
   <footer class="footer"><div class="wrap" id="updated"></div></footer>
   <script src="js/data.js"></script>

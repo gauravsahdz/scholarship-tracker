@@ -82,6 +82,12 @@ export function validateScholarships(data) {
       if ('whoFor' in s && (typeof s.whoFor !== 'string' || !s.whoFor.trim())) {
         errors.push(`${p}.whoFor must be non-empty string`);
       }
+      for (const key of ['homeCountries', 'homeExclude']) {
+        if (!(key in s)) continue;
+        if (!Array.isArray(s[key]) || s[key].some((item) => typeof item !== 'string' || !item.trim())) {
+          errors.push(`${p}.${key} must be an array of strings`);
+        }
+      }
       if ('levels' in s) {
         if (!Array.isArray(s.levels) || s.levels.length === 0) errors.push(`${p}.levels must be non-empty array`);
         else {

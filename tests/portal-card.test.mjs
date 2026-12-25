@@ -11,7 +11,7 @@ const script = readFileSync(resolve(root, 'js/app.js'), 'utf8');
 const sandbox = { window: {}, document: { getElementById: () => null }, localStorage: { getItem: () => '{}', setItem: () => {} }, URLSearchParams, console };
 vm.createContext(sandbox);
 vm.runInContext(script, sandbox);
-const { statusPill, rowHtml, isClosed } = sandbox.window.ScholarApp;
+const { statusPill, rowHtml, isClosed, matchesHome, emptyBrowseMessage, icsText } = sandbox.window.ScholarApp;
 
 test('row shows expected days and links to the detail page', () => {
   const s = {
@@ -34,6 +34,31 @@ test('closed awards stay marked closed', () => {
   };
   assert.equal(isClosed(s), true);
   assert.match(statusPill(s), /Closed/);
+});
+
+test('home-country filter hides awards closed to that nationality', () => {
+  assert.equal(matchesHome({ homeCountries: ['Nepal'] }, 'Nepal'), true);
+  assert.equal(matchesHome({ homeCountries: ['Nepal'] }, 'India'), false);
+  assert.equal(matchesHome({ homeExclude: ['Nepal'] }, 'Nepal'), false);
+  assert.equal(matchesHome({ homeCountries: ['*'] }, 'India'), true);
+  assert.equal(matchesHome({}, 'Nepal'), true);
+});
+
+test('empty browse message names the active filters', () => {
+  const text = emptyBrowseMessage({ level: 'phd', country: 'South Korea', home: 'Nepal', q: '' });
+  assert.match(text, /PhD/);
+  assert.match(text, /South Korea/);
+  assert.match(text, /Nepal/);
+});
+
+test('calendar export marks expected dates and includes the official link', () => {
+  const ics = icsText({
+    id: 't', name: 'Test Award', deadline: '2027-01-15', deadlineStatus: 'expected',
+    officialUrl: 'https://example.com/award'
+  });
+  assert.match(ics, /DTSTART;VALUE=DATE:20270115/);
+  assert.match(ics, /Expected date/);
+  assert.match(ics, /https:\/\/example.com\/award/);
 });
 
 test('open catalogue rows without a date are not treated as closed', () => {

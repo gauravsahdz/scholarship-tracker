@@ -1,6 +1,6 @@
 {
   "meta": {
-    "lastUpdated": "2026-12-25T12:13:46+05:30",
+    "lastUpdated": "2026-12-25T13:10:00+05:30",
     "researchedNote": "Free tracker for undergraduate, master’s, and PhD scholarships. Confirm every Expected date on the official link before you apply. Deadlines move; this list is checked every day.",
     "siteSummary": "Free scholarships for every student · undergraduate, master’s, and PhD · any field",
     "profileSummary": "Free scholarships for every student · undergraduate, master’s, and PhD · any field",
@@ -527,7 +527,10 @@
       "funding": "full",
       "whoFor": "Citizens of eligible low- and middle-income Commonwealth countries.",
       "afterStudy": "Development awards usually expect scholars to return and contribute at home. Confirm the current CSC terms.",
-      "afterMasters": "Development awards usually expect scholars to return and contribute at home. Confirm the current CSC terms."
+      "afterMasters": "Development awards usually expect scholars to return and contribute at home. Confirm the current CSC terms.",
+      "homeExclude": [
+        "Nepal"
+      ]
     },
     {
       "id": "cp",
@@ -623,7 +626,10 @@
       "funding": "full",
       "whoFor": "Nepali citizens applying through the Embassy of India in Kathmandu.",
       "afterStudy": "No job from the fund. Nepali citizens can usually live and work in India under India–Nepal arrangements; return home is optional.",
-      "afterMasters": "No job from the fund. Nepali citizens can usually live and work in India under India–Nepal arrangements; return home is optional."
+      "afterMasters": "No job from the fund. Nepali citizens can usually live and work in India under India–Nepal arrangements; return home is optional.",
+      "homeCountries": [
+        "Nepal"
+      ]
     },
     {
       "id": "wur",
@@ -919,7 +925,10 @@
       "funding": "full",
       "whoFor": "Master’s applicants from SISGP-eligible countries.",
       "afterStudy": "Development-oriented awards often expect scholars to use the degree at home. Sweden’s general post-study options still require you to find work yourself.",
-      "afterMasters": "Development-oriented awards often expect scholars to use the degree at home. Sweden’s general post-study options still require you to find work yourself."
+      "afterMasters": "Development-oriented awards often expect scholars to use the degree at home. Sweden’s general post-study options still require you to find work yourself.",
+      "homeExclude": [
+        "Nepal"
+      ]
     },
     {
       "id": "vu",
@@ -953,7 +962,12 @@
       "funding": "full",
       "whoFor": "Nationals of VLIR-UOS scholarship countries.",
       "afterStudy": "Development scholarships expect scholars to use the degree in their home region. Confirm the current VLIR-UOS terms.",
-      "afterMasters": "Development scholarships expect scholars to use the degree in their home region. Confirm the current VLIR-UOS terms."
+      "afterMasters": "Development scholarships expect scholars to use the degree in their home region. Confirm the current VLIR-UOS terms.",
+      "homeExclude": [
+        "Nepal",
+        "India",
+        "Bangladesh"
+      ]
     },
     {
       "id": "emjm",
@@ -985,6 +999,300 @@
       "whoFor": "International master’s applicants. Some programmes reserve extra places for specific regions.",
       "afterStudy": "No job from Erasmus Mundus. Post-study stay depends on the EU country where you finish, then an employer work permit.",
       "afterMasters": "No job from Erasmus Mundus. Post-study stay depends on the EU country where you finish, then an employer work permit."
+    },
+    {
+      "id": "rh",
+      "name": "Rhodes Scholarships",
+      "countryCode": "UK",
+      "location": "University of Oxford",
+      "deadline": "",
+      "deadlineNote": "2027 entry applications are closed. Deadlines differed by constituency; India closed 23 Jul 2026. The next cycle is expected to reopen in 2027 for 2028 entry.",
+      "deadlineStatus": "closed",
+      "intake": "Oct 2027 for the closed cycle",
+      "tuition": "Full Oxford fees",
+      "hostelFood": "Living stipend",
+      "allowance": "Stipend and travel support",
+      "fit": "verify",
+      "eligibility": "Postgraduate study at Oxford. Each constituency has its own nationality, age, and academic rules. Use the official eligibility checker.",
+      "notes": "Apply through your Rhodes constituency, not through a general Oxford form alone.",
+      "language": "english",
+      "hostelLikely": false,
+      "officialUrl": "https://www.rhodeshouse.ox.ac.uk/scholarships/applications/",
+      "applyUrl": "https://www.rhodeshouse.ox.ac.uk/scholarships/applications/",
+      "examDate": "",
+      "fields": [
+        "Any field"
+      ],
+      "levels": [
+        "masters",
+        "phd"
+      ],
+      "funding": "full",
+      "whoFor": "Applicants who meet a Rhodes constituency’s nationality or residency rules.",
+      "afterStudy": "No job from the scholarship. UK post-study work depends on the visa rules in force when you finish.",
+      "afterMasters": "No job from the scholarship. UK post-study work depends on the visa rules in force when you finish."
+    },
+    {
+      "id": "kh",
+      "name": "Knight-Hennessy Scholars",
+      "countryCode": "USA",
+      "location": "Stanford University",
+      "deadline": "",
+      "deadlineNote": "The 2027 cohort application closed 6 Oct 2026. The 2028 cohort application opens in summer 2027.",
+      "deadlineStatus": "closed",
+      "intake": "Next cohort application opens summer 2027",
+      "tuition": "Funding for the Stanford graduate degree, subject to the programme rules",
+      "hostelFood": "Living support under the scholars award",
+      "allowance": "Academic and living support as stated by Knight-Hennessy",
+      "fit": "good",
+      "eligibility": "Applicants to a full-time Stanford graduate degree. A separate Stanford degree application is also required. Citizenship is not limited to one country.",
+      "notes": "Submit both the Knight-Hennessy application and the Stanford degree application.",
+      "language": "english",
+      "hostelLikely": false,
+      "officialUrl": "https://knight-hennessy.stanford.edu/admission/before-you-apply",
+      "applyUrl": "https://knight-hennessy.stanford.edu/admission/before-you-apply",
+      "examDate": "",
+      "fields": [
+        "Any field"
+      ],
+      "levels": [
+        "masters",
+        "phd"
+      ],
+      "funding": "full",
+      "whoFor": "Graduate applicants to Stanford, from any country.",
+      "afterStudy": "No job from the award. US work authorization after study depends on your visa and degree.",
+      "afterMasters": "No job from the award. US work authorization after study depends on your visa and degree."
+    },
+    {
+      "id": "sz",
+      "name": "Schwarzman Scholars",
+      "countryCode": "China",
+      "location": "Tsinghua University, Beijing",
+      "deadline": "",
+      "deadlineNote": "The 2027–28 class is closed. The US/global window for the 2028–29 class is expected Apr–Sep 2027. Applicants with Chinese citizenship use a separate Mar–May 2027 window.",
+      "deadlineStatus": "closed",
+      "intake": "Aug 2028 for the next class",
+      "tuition": "Full tuition",
+      "hostelFood": "Housing and meals covered",
+      "allowance": "Stipend, travel, and supplies as stated by the programme",
+      "fit": "good",
+      "eligibility": "One-year master’s at Tsinghua. Bachelor’s degree and age rules apply. Check the official admissions page for the current class.",
+      "notes": "Use the official Schwarzman application, not a third-party form.",
+      "language": "english",
+      "hostelLikely": true,
+      "officialUrl": "https://www.schwarzmanscholars.org/admissions/",
+      "applyUrl": "https://www.schwarzmanscholars.org/admissions/",
+      "examDate": "",
+      "fields": [
+        "Any field"
+      ],
+      "levels": [
+        "masters"
+      ],
+      "funding": "full",
+      "whoFor": "Master’s applicants worldwide, with a separate route for Chinese citizens.",
+      "afterStudy": "No job from the programme. Work options after the year in China depend on your nationality and visa.",
+      "afterMasters": "No job from the programme. Work options after the year in China depend on your nationality and visa."
+    },
+    {
+      "id": "ch",
+      "name": "Swiss Government Excellence Scholarships",
+      "countryCode": "Switzerland",
+      "location": "Switzerland",
+      "deadline": "",
+      "deadlineNote": "The 2027–28 call used country deadlines from Oct–Nov 2026. Nepal closed 27 Nov 2026 and India 10 Nov 2026. The next call is expected from Aug 2027.",
+      "deadlineStatus": "closed",
+      "intake": "2027–28 academic year for the closed call",
+      "tuition": "Scholarship support for eligible research tracks",
+      "hostelFood": "Monthly scholarship amount is meant to cover living costs",
+      "allowance": "Monthly payment set by the Swiss programme",
+      "fit": "verify",
+      "eligibility": "Mainly for early-career researchers who already hold a master’s degree. The 2027–28 programme listed 183 countries, including Nepal, India, and Bangladesh. Check the country sheet for scholarship type.",
+      "notes": "Apply only through the official Grants Online portal for your country of origin.",
+      "language": "english",
+      "hostelLikely": false,
+      "officialUrl": "https://www.sbfi.admin.ch/en/swiss-government-excellence-scholarships",
+      "applyUrl": "https://www.sbfi.admin.ch/en/swiss-government-excellence-scholarships-at-a-glance",
+      "examDate": "",
+      "fields": [
+        "Any field"
+      ],
+      "levels": [
+        "phd"
+      ],
+      "funding": "full",
+      "whoFor": "Researchers from listed countries. Confirm your country sheet before applying.",
+      "afterStudy": "No job from the scholarship. Swiss work rules apply separately after the research stay.",
+      "afterMasters": "No job from the scholarship. Swiss work rules apply separately after the research stay."
+    },
+    {
+      "id": "nl",
+      "name": "NL Scholarship",
+      "countryCode": "Netherlands",
+      "location": "Participating Dutch universities",
+      "deadline": "",
+      "deadlineNote": "Formerly Holland Scholarship. There is no single national deadline. Several universities list 1 Feb 2027 for 2027–28; others close later. Check the institution page.",
+      "deadlineStatus": "expected",
+      "intake": "Sep 2027",
+      "tuition": "€5,000 toward the first year, not full tuition",
+      "hostelFood": "Not included",
+      "allowance": "One-time grant",
+      "fit": "verify",
+      "eligibility": "Non-EEA nationality. Full-time bachelor’s or master’s at a participating Dutch institution. You must not already hold a Dutch degree.",
+      "notes": "Apply through the university after you apply for admission. Use Study in NL for the official overview.",
+      "language": "english",
+      "hostelLikely": false,
+      "officialUrl": "https://www.studyinnl.org/finances/nl-scholarship",
+      "applyUrl": "https://www.studyinnl.org/finances/nl-scholarship",
+      "examDate": "",
+      "fields": [
+        "Any field"
+      ],
+      "levels": [
+        "ug",
+        "masters"
+      ],
+      "funding": "partial",
+      "whoFor": "Students whose nationality is outside the European Economic Area.",
+      "afterStudy": "The grant does not include a job. The Dutch orientation year may allow a later job search after a Dutch degree.",
+      "afterMasters": "The grant does not include a job. The Dutch orientation year may allow a later job search after a Dutch degree."
+    },
+    {
+      "id": "jj",
+      "name": "Joint Japan/World Bank Graduate Scholarship",
+      "countryCode": "Japan",
+      "location": "Participating master’s programmes",
+      "deadline": "2027-02-26",
+      "deadlineNote": "Official 2027 Window 1 closes 26 Feb 2027. Window 2 closes 21 May 2027. You must first be admitted to a participating master’s programme.",
+      "deadlineStatus": "confirmed",
+      "intake": "Depends on the participating programme",
+      "tuition": "Tuition and living support under JJ/WBGSP rules",
+      "hostelFood": "Living support as stated in the award",
+      "allowance": "Scholarship package for the master’s programme",
+      "fit": "exp",
+      "eligibility": "Citizens of JJ/WBGSP eligible developing countries, with relevant professional experience, admitted to one of the participating master’s programmes.",
+      "notes": "Confirm your country on the official eligible-country list, then apply to the university programme first.",
+      "language": "english",
+      "hostelLikely": false,
+      "officialUrl": "https://www.worldbank.org/en/programs/scholarships/jj-wbgsp",
+      "applyUrl": "https://www.worldbank.org/en/programs/scholarships/jj-wbgsp",
+      "examDate": "",
+      "fields": [
+        "Any field"
+      ],
+      "levels": [
+        "masters"
+      ],
+      "funding": "full",
+      "whoFor": "Nationals of eligible developing countries. Check the official country list.",
+      "afterStudy": "Scholars are expected to use the degree for development work. The award itself is not a job offer.",
+      "afterMasters": "Scholars are expected to use the degree for development work. The award itself is not a job offer."
+    },
+    {
+      "id": "adb",
+      "name": "ADB–Japan Scholarship Program",
+      "countryCode": "Japan",
+      "location": "Participating universities in Asia and the Pacific",
+      "deadline": "",
+      "deadlineNote": "Each participating institution sets its own deadline. ADB asks applicants to apply about six months before the intended start.",
+      "deadlineStatus": "expected",
+      "intake": "Varies by university",
+      "tuition": "Tuition support under the ADB–JSP award",
+      "hostelFood": "Living support as stated by the programme",
+      "allowance": "Scholarship support for the approved programme",
+      "fit": "exp",
+      "eligibility": "Citizens of ADB borrowing member countries, applying for an approved graduate programme at a participating institution. Professional experience is usually expected.",
+      "notes": "Apply to the university and say you want ADB–JSP consideration. There is no separate ADB application first.",
+      "language": "english",
+      "hostelLikely": false,
+      "officialUrl": "https://www.adb.org/work-with-us/careers/japan-scholarship-program",
+      "applyUrl": "https://www.adb.org/work-with-us/careers/japan-scholarship-program/institutions",
+      "examDate": "",
+      "fields": [
+        "Any field"
+      ],
+      "levels": [
+        "masters",
+        "phd"
+      ],
+      "funding": "full",
+      "whoFor": "Citizens of ADB borrowing member countries, including several South Asian countries. Confirm the current list.",
+      "afterStudy": "Scholars are expected to contribute to their home country’s development. The award is not a job.",
+      "afterMasters": "Scholars are expected to contribute to their home country’s development. The award is not a job."
+    },
+    {
+      "id": "gr",
+      "name": "GREAT Scholarships",
+      "countryCode": "UK",
+      "location": "Participating UK universities",
+      "deadline": "",
+      "deadlineNote": "2027–28 awards are offered by participating universities, with different closing dates, often April or May 2027. Check the university page.",
+      "deadlineStatus": "expected",
+      "intake": "Sep/Oct 2027",
+      "tuition": "At least £10,000 toward tuition for a one-year taught master’s",
+      "hostelFood": "Not included",
+      "allowance": "Tuition contribution only",
+      "fit": "good",
+      "eligibility": "One-year taught postgraduate study. The 2027–28 country list includes Bangladesh, Ghana, India, Kenya, Nigeria, and Pakistan. Nepal is not on that list.",
+      "notes": "Apply to the UK university, then follow that university’s GREAT application steps.",
+      "language": "english",
+      "hostelLikely": false,
+      "officialUrl": "https://study-uk.britishcouncil.org/scholarships-funding/great-scholarships",
+      "applyUrl": "https://study-uk.britishcouncil.org/scholarships-funding/great-scholarships",
+      "examDate": "",
+      "fields": [
+        "Any field"
+      ],
+      "levels": [
+        "masters"
+      ],
+      "funding": "partial",
+      "whoFor": "Students from the official GREAT country list for the current year.",
+      "afterStudy": "No job from the award. UK post-study work depends on the visa rules in force when you finish.",
+      "afterMasters": "No job from the award. UK post-study work depends on the visa rules in force when you finish.",
+      "homeCountries": [
+        "India",
+        "Bangladesh",
+        "Pakistan",
+        "Nigeria",
+        "Kenya",
+        "Ghana"
+      ]
+    },
+    {
+      "id": "cs",
+      "name": "Commonwealth Shared Scholarships",
+      "countryCode": "UK",
+      "location": "Participating UK universities",
+      "deadline": "",
+      "deadlineNote": "2027/28 applications closed at 16:00 GMT on 10 Dec 2026. Next cycle expected in late 2027.",
+      "deadlineStatus": "closed",
+      "intake": "Sep/Oct 2027 for the closed cycle",
+      "tuition": "Full tuition",
+      "hostelFood": "Living stipend",
+      "allowance": "Stipend and travel support",
+      "fit": "good",
+      "eligibility": "Master’s only, for citizens of eligible Commonwealth countries, on an approved course. Nepal is not a Commonwealth member.",
+      "notes": "Apply through CSC Central and also apply for the university course.",
+      "language": "english",
+      "hostelLikely": false,
+      "officialUrl": "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-shared-scholarships-applications/",
+      "applyUrl": "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-shared-scholarships-applications/",
+      "examDate": "",
+      "fields": [
+        "Any field"
+      ],
+      "levels": [
+        "masters"
+      ],
+      "funding": "full",
+      "whoFor": "Citizens of eligible Commonwealth countries.",
+      "afterStudy": "Development awards usually expect scholars to return and contribute at home.",
+      "afterMasters": "Development awards usually expect scholars to return and contribute at home.",
+      "homeExclude": [
+        "Nepal"
+      ]
     }
   ]
 }

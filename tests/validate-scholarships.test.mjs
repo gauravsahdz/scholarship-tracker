@@ -95,7 +95,7 @@ test('live catalog stays valid and covers levels and original ids', async () => 
   const r = validateScholarships(data);
   assert.equal(r.ok, true, r.errors.join('; '));
   const ids = new Set(data.scholarships.map(s => s.id));
-  for (const id of ['ph', 'em', 'sh', 'csc', 'tb', 'gks', 'icc', 'naf', 'wur', 'mx', 'da', 'cv', 'aa', 'fb', 'dsu', 'od', 'si']) {
+  for (const id of ['ph', 'em', 'sh', 'csc', 'tb', 'gks', 'icc', 'naf', 'wur', 'mx', 'da', 'cv', 'aa', 'fb', 'dsu', 'od', 'si', 'rh', 'jj', 'gr', 'nl']) {
     assert.ok(ids.has(id), `missing id ${id}`);
   }
   const levels = new Set(data.scholarships.flatMap(s => s.levels));
