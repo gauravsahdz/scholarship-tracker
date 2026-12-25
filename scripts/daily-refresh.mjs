@@ -77,3 +77,4 @@ console.log(`Daily refresh ${data.meta.lastUpdated}: closed ${closed.length}, pa
 if (data.meta.lastCheck.officialPages.failed.length) {
   console.log('Unreachable:', data.meta.lastCheck.officialPages.failed.join(', '));
 }
+process.exit(0);
