@@ -257,8 +257,10 @@ body.is-leaving main, body.is-leaving .footer {
 
 @media (max-width: 760px) {
   .levels, .detail { grid-template-columns: 1fr; }
-  .nav nav { gap: 12px; }
-  .brand-logo { height: 34px; }
+  .nav-inner { gap: 8px; }
+  .nav nav { gap: 10px; font-size: 0.9rem; }
+  .brand-logo { height: 30px; }
+  .theme-toggle { padding: 5px 10px; }
   .hero { padding-top: 40px; }
   .row { grid-template-columns: 1fr; }
   .filters {
