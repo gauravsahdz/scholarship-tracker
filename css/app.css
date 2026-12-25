@@ -145,6 +145,14 @@ select {
 .side .btn, .side .btn.ghost { width: 100%; margin-top: 8px; }
 .prose { color: #3d3a34; }
 .prose p { margin: 0 0 14px; }
+.credit {
+  max-width: 40rem; margin-top: 28px; padding-top: 22px;
+  border-top: 1px solid var(--line);
+}
+.credit .eyebrow { margin-bottom: 8px; }
+.credit-name { margin: 0 0 8px; font-size: 1.15rem; font-weight: 650; letter-spacing: -0.02em; }
+.credit p { margin: 0 0 6px; }
+.credit a { color: var(--accent); text-underline-offset: 3px; }
 .muted { color: var(--muted); }
 .footer {
   border-top: 1px solid var(--line); padding: 20px 0 32px; color: var(--muted); font-size: 0.9rem;
@@ -170,7 +178,7 @@ select {
 }
 
 .hero .eyebrow, .hero h1, .hero .lede, .hero .search, .hero .levels,
-.page > h1, .page > .eyebrow, .page > .muted, .page > .filters, .page > .prose,
+.page > h1, .page > .eyebrow, .page > .muted, .page > .filters, .page > .prose, .page > .credit,
 .section h2, .rise {
   animation: rise 0.46s ease both;
 }
@@ -180,6 +188,7 @@ select {
 .hero .levels { animation-delay: 0.16s; }
 .page > .muted, .page > .filters { animation-delay: 0.05s; }
 .page > .prose { animation-delay: 0.1s; }
+.page > .credit { animation-delay: 0.16s; }
 .rise { animation-delay: calc(var(--i, 0) * 35ms); }
 .list.list-swap { animation: list-swap 0.22s ease; }
 body.is-leaving main, body.is-leaving .footer {
