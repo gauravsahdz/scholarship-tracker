@@ -6,13 +6,9 @@ function reduceMotion() {
   return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
-function supportsMPAViewTransitions() {
-  return "onpagereveal" in window;
-}
-
 function go(href) {
   const url = new URL(href, location.href);
-  if (reduceMotion() || supportsMPAViewTransitions()) {
+  if (reduceMotion()) {
     location.href = url.href;
     return;
   }
@@ -51,7 +47,7 @@ function bindMotion() {
     const url = new URL(link.href, location.href);
     if (url.origin !== location.origin) return;
     if (url.pathname === location.pathname && url.search === location.search && url.hash === location.hash) return;
-    if (reduceMotion() || supportsMPAViewTransitions()) return;
+    if (reduceMotion()) return;
     event.preventDefault();
     go(url.href);
   });

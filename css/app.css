@@ -19,13 +19,6 @@ body {
   min-height: 100vh;
 }
 a { color: inherit; }
-@view-transition { navigation: auto; }
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation-duration: 0.28s;
-  animation-timing-function: ease;
-}
-.nav { view-transition-name: site-nav; }
 .wrap { width: min(1080px, calc(100% - 32px)); margin: 0 auto; }
 .nav {
   position: sticky; top: 0; z-index: 10;
@@ -189,12 +182,6 @@ select {
 .page > .prose { animation-delay: 0.1s; }
 .rise { animation-delay: calc(var(--i, 0) * 35ms); }
 .list.list-swap { animation: list-swap 0.22s ease; }
-html.has-vt .hero .eyebrow, html.has-vt .hero h1, html.has-vt .hero .lede,
-html.has-vt .hero .search, html.has-vt .hero .levels,
-html.has-vt .page > h1, html.has-vt .page > .eyebrow, html.has-vt .page > .muted,
-html.has-vt .page > .filters, html.has-vt .page > .prose, html.has-vt .section h2 {
-  animation: none;
-}
 body.is-leaving main, body.is-leaving .footer {
   animation: leave 0.16s ease both;
 }
