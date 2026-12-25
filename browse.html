@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Browse scholarships · Scholar</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="index.html">Scholar</a>
+      <nav>
+        <a href="browse.html" aria-current="page">Browse</a>
+        <a href="saved.html">Saved</a>
+        <a href="about.html">About</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap page">
+    <h1>Browse</h1>
+    <p class="muted" id="count"></p>
+    <div class="filters">
+      <input id="q" type="search" placeholder="Search" aria-label="Search">
+      <select id="level" aria-label="Level"></select>
+      <select id="field" aria-label="Field"></select>
+      <select id="country" aria-label="Country"></select>
+      <label class="check"><input type="checkbox" id="hc" checked> Hide closed</label>
+    </div>
+    <div class="list" id="list"></div>
+  </main>
+  <footer class="footer"><div class="wrap" id="updated"></div></footer>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script>bootBrowse();</script>
+</body>
+</html>

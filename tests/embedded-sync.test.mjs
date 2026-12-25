@@ -7,15 +7,10 @@ import { dirname, resolve } from 'node:path';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
-function extractEmbedded(html) {
-  const m = html.match(/const EMBEDDED=(.*?);\n(?=function mapS)/s);
-  assert.ok(m, 'EMBEDDED block not found in index.html');
-  return JSON.parse(m[1]);
-}
-
-test('EMBEDDED deep-equals scholarships.json', () => {
+test('js/data.js deep-equals scholarships.json', () => {
   const json = JSON.parse(readFileSync(resolve(root, 'scholarships.json'), 'utf8'));
-  const html = readFileSync(resolve(root, 'index.html'), 'utf8');
-  const embedded = extractEmbedded(html);
-  assert.deepEqual(embedded, json);
+  const src = readFileSync(resolve(root, 'js/data.js'), 'utf8');
+  const m = src.match(/^window\.SCHOLARSHIP_DATA=(.*);\n$/s);
+  assert.ok(m, 'SCHOLARSHIP_DATA assignment not found');
+  assert.deepEqual(JSON.parse(m[1]), json);
 });
